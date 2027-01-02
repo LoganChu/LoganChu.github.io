@@ -1,0 +1,44 @@
+# GitHub Pages builds this site with Jekyll. Files without front matter
+# (styles.css, script.js, images/) are copied through untouched; index.html,
+# blog/ and _posts/ are rendered.
+
+title: Logan Chu
+description: Notes on ML systems, GPU performance, and physical AI, written while reading the papers and code behind them.
+author: Logan Chu
+url: https://loganchu.github.io
+baseurl: ""
+lang: en
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  math_engine: mathjax   # emits \( \) and \[ \]; KaTeX renders them in the browser
+  auto_ids: true
+  footnote_backlink: "&#8617;&#xfe0e;"
+
+# /blog/flashattention-notes/ — the slug comes from the filename, so editing a
+# post's title never breaks a link to it.
+permalink: /blog/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

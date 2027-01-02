@@ -1,0 +1,455 @@
+/* ==========================================================================
+   Writing — the blog index, post pages, and the homepage's recent-posts list.
+   Builds on the tokens in styles.css; nothing here redefines them.
+   ========================================================================== */
+
+/* ------------------------------------------------ 0. long-read page frame */
+
+/* styles.css snaps the homepage one screen at a time. A blog page has no
+   screens, only a column of text, so the snap goes. */
+html.is-doc { scroll-snap-type: none !important; }
+html.is-doc .footer { scroll-snap-align: none; }
+
+.inline-link {
+    color: var(--seal-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ------------------------------------------------------- 1. post rows */
+
+.post-list { margin-top: 18px; }
+
+.post-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr);
+    gap: clamp(16px, 3vw, 40px);
+    padding-block: 20px 22px;
+    border-top: 1px solid var(--line);
+}
+
+.post-row:last-child { border-bottom: 1px solid var(--line); }
+
+.post-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 100%;
+    height: 1px;
+    background: var(--seal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .45s var(--ease);
+}
+
+.post-row:hover::before,
+.post-row:focus-within::before { transform: scaleX(1); }
+
+.post-row-date {
+    padding-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+.post-row-body h3 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+    font-weight: 400;
+    line-height: 1.28;
+    letter-spacing: -.012em;
+    transition: color .25s var(--ease);
+}
+
+.post-row:hover h3 { color: var(--seal-ink); }
+
+.post-row-body p {
+    margin-top: 8px;
+    max-width: 66ch;
+    color: var(--ink-2);
+    font-size: 15.5px;
+}
+
+.post-row .tags { margin-top: 12px; }
+.post-row:hover .tag { border-color: var(--line-2); color: var(--ink-2); }
+
+/* ---------------------------------------------- 2. homepage: recent writing */
+
+.writing-more { margin-top: 26px; }
+
+/* ----------------------------------------------------- 3. blog index */
+
+.blog-index {
+    padding-top: clamp(36px, 5vw, 64px);
+    padding-bottom: var(--band);
+}
+
+.post-year {
+    margin-top: 44px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .2em;
+    color: var(--seal-ink);
+}
+
+.post-empty {
+    margin-top: 40px;
+    padding-block: 24px;
+    border-block: 1px solid var(--line);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-3);
+}
+
+/* ------------------------------------------------------ 4. post page */
+
+/* A reading measure, not the full page width. */
+.post-wrap { max-width: calc(720px + 2 * var(--gutter)); }
+
+.post-head { padding-top: clamp(28px, 4vw, 52px); }
+
+.post-back {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    transition: color .22s var(--ease);
+}
+
+.post-back:hover { color: var(--seal-ink); }
+
+.post-eyebrow { margin-top: 30px; gap: 10px; }
+.post-eyebrow::after { margin-left: 4px; }
+
+.post-title {
+    margin-top: 18px;
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -.024em;
+    text-wrap: balance;
+}
+
+.post-dek {
+    margin-top: 16px;
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink-2);
+}
+
+/* What was read, what to take away, what helps to know going in. */
+.reading-card {
+    display: grid;
+    gap: 12px;
+    margin: 30px 0 0;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--seal);
+    border-radius: 2px;
+    background: var(--paper-2);
+}
+
+.reading-card > div {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 14px;
+}
+
+.reading-card dt {
+    padding-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+.reading-card dd {
+    margin: 0;
+    font-size: 15px;
+    color: var(--ink);
+}
+
+.reading-card a {
+    color: var(--seal-ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.reading-by { color: var(--ink-3); }
+
+.post-foot {
+    margin-top: 56px;
+    padding-bottom: var(--band);
+}
+
+.post-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+}
+
+.post-pager-link { display: grid; gap: 4px; }
+.post-pager-link.is-next { text-align: right; grid-column: 2; }
+
+.post-pager-link span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+.post-pager-link b {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.3;
+    transition: color .22s var(--ease);
+}
+
+.post-pager-link:hover b { color: var(--seal-ink); }
+
+/* ------------------------------------------------------- 5. prose */
+
+.prose {
+    margin-top: 44px;
+    font-size: 17.5px;
+    line-height: 1.72;
+    color: var(--ink);
+}
+
+.prose > * + * { margin-top: 1.15em; }
+
+.prose h2,
+.prose h3,
+.prose h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -.012em;
+    line-height: 1.25;
+    scroll-margin-top: 84px;
+}
+
+.prose h2 { margin-top: 2.1em; font-size: 1.6rem; }
+.prose h3 { margin-top: 1.8em; font-size: 1.28rem; }
+.prose h4 { margin-top: 1.6em; font-size: 1.08rem; }
+
+.prose a {
+    color: var(--seal-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.prose strong { font-weight: 600; }
+
+.prose ul,
+.prose ol { padding-left: 1.4em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: .4em; }
+.prose li::marker { color: var(--ink-3); }
+
+.prose blockquote {
+    margin-inline: 0;
+    padding: 2px 0 2px 20px;
+    border-left: 2px solid var(--seal);
+    font-family: var(--font-serif);
+    font-size: 1.08em;
+    font-style: italic;
+    color: var(--ink-2);
+}
+
+.prose hr {
+    width: 64px;
+    height: 2px;
+    margin-block: 2.4em;
+    border: 0;
+    background: var(--ink);
+}
+
+.prose img {
+    margin-inline: auto;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+}
+
+/* Markdown:  ![alt](src)\n*caption*  renders a caption under the figure. */
+.prose img + em,
+.prose figcaption {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--ink-3);
+}
+
+.prose table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.prose th,
+.prose td {
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+.prose th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    border-bottom-color: var(--line-2);
+}
+
+/* Inline code. */
+.prose :not(pre) > code {
+    padding: 1px 5px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--paper-2);
+    font-family: var(--font-mono);
+    font-size: .84em;
+}
+
+/* Display math can be wider than the column on a phone. */
+.prose .katex-display {
+    margin-block: 1.4em;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 4px;
+}
+
+/* Footnotes (kramdown). */
+.prose .footnotes {
+    margin-top: 3em;
+    padding-top: 1.2em;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    color: var(--ink-2);
+}
+
+.prose sup a,
+.prose .reversefootnote { text-decoration: none; }
+
+/* Table of contents:  * TOC\n{:toc}  in a post. */
+.prose #markdown-toc {
+    padding: 16px 20px 16px 2.4em;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-size: 15px;
+}
+
+.prose #markdown-toc a { text-decoration: none; color: var(--ink-2); }
+.prose #markdown-toc a:hover { color: var(--seal-ink); }
+
+/* ------------------------------------------------- 6. code blocks */
+
+.prose pre,
+.prose .highlighter-rouge .highlight {
+    margin: 0;
+}
+
+.prose div.highlighter-rouge,
+.prose figure.highlight {
+    margin-inline: 0;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--paper-2);
+}
+
+.prose pre {
+    padding: 16px 18px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    line-height: 1.6;
+    tab-size: 4;
+}
+
+.prose pre code { font-family: inherit; }
+
+/* Rouge token colours: ink for code, seal for what the language defines,
+   muted for what the reader can skip. Tuned for both themes. */
+.highlight .c,  .highlight .c1, .highlight .cm,
+.highlight .cs, .highlight .cp, .highlight .cpf { color: var(--ink-3); font-style: italic; }
+
+.highlight .k,  .highlight .kd, .highlight .kn,
+.highlight .kr, .highlight .kc, .highlight .kp { color: var(--seal-ink); }
+
+.highlight .kt, .highlight .nc, .highlight .nn { color: #2f6f8f; }
+
+.highlight .s,  .highlight .s1, .highlight .s2,
+.highlight .sb, .highlight .sc, .highlight .sd,
+.highlight .se, .highlight .sh, .highlight .si,
+.highlight .sx, .highlight .sr, .highlight .ss { color: #4f7a3a; }
+
+.highlight .m,  .highlight .mi, .highlight .mf,
+.highlight .mh, .highlight .mo, .highlight .il { color: #9a5b12; }
+
+.highlight .nf, .highlight .fm { color: var(--ink); font-weight: 500; }
+.highlight .nd, .highlight .nb, .highlight .bp { color: #7a4a9a; }
+.highlight .o,  .highlight .ow, .highlight .p  { color: var(--ink-2); }
+.highlight .err { color: inherit; background: none; }
+
+.highlight .gd { color: var(--seal-ink); }
+.highlight .gi { color: #4f7a3a; }
+
+[data-theme="dark"] .highlight .kt,
+[data-theme="dark"] .highlight .nc,
+[data-theme="dark"] .highlight .nn { color: #7fb4d1; }
+
+[data-theme="dark"] .highlight .s,  [data-theme="dark"] .highlight .s1,
+[data-theme="dark"] .highlight .s2, [data-theme="dark"] .highlight .sb,
+[data-theme="dark"] .highlight .sc, [data-theme="dark"] .highlight .sd,
+[data-theme="dark"] .highlight .se, [data-theme="dark"] .highlight .sh,
+[data-theme="dark"] .highlight .si, [data-theme="dark"] .highlight .sx,
+[data-theme="dark"] .highlight .sr, [data-theme="dark"] .highlight .ss,
+[data-theme="dark"] .highlight .gi { color: #9cc47f; }
+
+[data-theme="dark"] .highlight .m,  [data-theme="dark"] .highlight .mi,
+[data-theme="dark"] .highlight .mf, [data-theme="dark"] .highlight .mh,
+[data-theme="dark"] .highlight .mo, [data-theme="dark"] .highlight .il { color: #e0a45c; }
+
+[data-theme="dark"] .highlight .nd,
+[data-theme="dark"] .highlight .nb,
+[data-theme="dark"] .highlight .bp { color: #c29be0; }
+
+/* --------------------------------------------------- 7. responsive */
+
+@media (max-width: 640px) {
+    .post-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .post-row-date { padding-top: 0; }
+    .reading-card > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .prose { font-size: 16.5px; }
+    .prose pre { font-size: 12.5px; }
+    .post-pager { grid-template-columns: minmax(0, 1fr); }
+    .post-pager-link.is-next { grid-column: 1; }
+}
+
+@media print {
+    .post-back, .post-pager, .hoop { display: none !important; }
+    .prose pre { white-space: pre-wrap; }
+}

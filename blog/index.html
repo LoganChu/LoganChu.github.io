@@ -1,0 +1,30 @@
+---
+layout: doc
+title: Writing
+description: Notes on ML systems, GPU performance, and physical AI, written while reading the papers and code behind them.
+---
+<section class="blog-index">
+  <div class="wrap">
+    <p class="eyebrow">Writing</p>
+    <h1 class="sec-title">Notes from what I&rsquo;m reading.</h1>
+    <p class="sec-note">
+      I pick a paper, a codebase, or a corner of the stack, read it properly,
+      and write up what I learned, so the next person can get there faster.
+      <a class="inline-link" href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS</a>.
+    </p>
+
+    {%- if site.posts.size > 0 %}
+    {%- assign by_year = site.posts | group_by_exp: 'p', "p.date | date: '%Y'" %}
+    {%- for year in by_year %}
+    <h2 class="post-year">{{ year.name }}</h2>
+    <ol class="post-list">
+      {%- for post in year.items %}
+      {% include post-row.html post=post %}
+      {%- endfor %}
+    </ol>
+    {%- endfor %}
+    {%- else %}
+    <p class="post-empty">The first post is on its way.</p>
+    {%- endif %}
+  </div>
+</section>

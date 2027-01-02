@@ -1,3 +1,8 @@
+---
+# Front matter so Jekyll renders the "Recent writing" section below.
+# Everything else on this page is plain HTML and passes through unchanged.
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en" class="no-js" data-theme="light">
 <head>
@@ -22,6 +27,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="blog.css">
+<link rel="alternate" type="application/atom+xml" title="Logan Chu — Writing" href="/feed.xml">
 
 <script>
   /* Theme is resolved before first paint so it never flashes. */
@@ -46,6 +53,9 @@
     <a class="nav-name" href="#top">Logan Chu</a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#work">Projects</a>
+      {%- if site.posts.size > 0 %}
+      <a href="blog/">Writing</a>
+      {%- endif %}
       <a href="#experience">Experience</a>
       <a href="#contact" data-secondary>Contact</a>
       <a href="files/resume.pdf">CV</a>
@@ -181,12 +191,38 @@
     </div>
   </section>
 
+  {%- if site.posts.size > 0 %}
+  <!-- =====================================================================
+       WRITING — the three newest posts from _posts/, filled in by Jekyll.
+       Hidden, and the sections after it renumbered, until a post exists.
+       ===================================================================== -->
+  <section class="band" id="writing">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal><span class="num">02</span> Writing</p>
+      <h2 class="sec-title" data-reveal>Notes from what I&rsquo;m reading.</h2>
+
+      <ol class="post-list">
+        {%- for post in site.posts limit: 3 %}
+        {% include post-row.html post=post reveal=true %}
+        {%- endfor %}
+      </ol>
+
+      <div class="writing-more" data-reveal>
+        <a class="pill" href="blog/">
+          All writing
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+  {%- endif %}
+
   <!-- =====================================================================
        EXPERIENCE
        ===================================================================== -->
   <section class="band" id="experience">
     <div class="wrap">
-      <p class="eyebrow" data-reveal><span class="num">02</span> Experience</p>
+      <p class="eyebrow" data-reveal><span class="num">{% if site.posts.size > 0 %}03{% else %}02{% endif %}</span> Experience</p>
       <h2 class="sec-title" data-reveal>Internships and research.</h2>
 
       <ol class="roles">
@@ -240,7 +276,7 @@
        ===================================================================== -->
   <section class="band contact" id="contact">
     <div class="wrap">
-      <p class="eyebrow" data-reveal><span class="num">03</span> Contact</p>
+      <p class="eyebrow" data-reveal><span class="num">{% if site.posts.size > 0 %}04{% else %}03{% endif %}</span> Contact</p>
       <h2 class="sec-title" data-reveal>Get in touch.</h2>
       <p class="sec-note" data-reveal style="--d:80ms">
         Open to internships, research, and opprtunities in AI/ML, particularly Physical AI and ML Systems.

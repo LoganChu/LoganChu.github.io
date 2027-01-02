@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- The frame every blog page shares. `is-doc` switches off the homepage's
+     one-screen-per-section paging, which would fight a long article. -->
+<html lang="{{ site.lang }}" class="no-js is-doc" data-theme="light">
+<head>
+{% include head.html %}
+</head>
+<body id="top">
+
+<div class="keyfall" id="keyfall" aria-hidden="true"></div>
+
+<a class="skip" href="#content">Skip to content</a>
+
+{% include site-nav.html %}
+
+<main id="content">
+{{ content }}
+</main>
+
+{% include hoop.html %}
+
+{% include site-footer.html %}
+
+<script src="{{ '/script.js' | relative_url }}"></script>
+</body>
+</html>

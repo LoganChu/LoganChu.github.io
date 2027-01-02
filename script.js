@@ -222,7 +222,8 @@
     // first, so nothing is ever out of reach.
 
     (function paging() {
-        if (REDUCED) return;
+        // Blog pages are one long read, not a stack of screens.
+        if (REDUCED || document.documentElement.classList.contains('is-doc')) return;
 
         var pages = $$('main > section');
         var foot = $('.footer');
